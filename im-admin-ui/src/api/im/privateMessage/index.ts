@@ -27,8 +27,6 @@ export const getPrivateMessage = (id: string | number): AxiosPromise<PrivateMess
   });
 };
 
-
-
 /**
  * 按天统计私聊消息量
  * @param days 统计天数

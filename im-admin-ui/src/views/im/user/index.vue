@@ -1,7 +1,6 @@
 <template>
   <div class="p-2">
-    <transition :enter-active-class="proxy?.animate.searchAnimate.enter"
-      :leave-active-class="proxy?.animate.searchAnimate.leave">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
@@ -14,8 +13,7 @@
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-              <el-button type="warning" plain icon="Download" @click="handleExport"
-                v-hasPermi="['im:user:export']">导出</el-button>
+              <el-button v-hasPermi="['im:user:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -53,25 +51,20 @@
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-button link type="primary" v-hasPermi="['im:user:query']"
-              @click="handleDetail(scope.row)">详情</el-button>
-            <el-button v-if="scope.row.isBanned" link type="danger" v-hasPermi="['im:user:ban']"
-              @click="unbanHandle(scope.row)">解封</el-button>
-            <el-button v-else link type="danger" v-hasPermi="['im:user:ban']"
-              @click="banHandle(scope.row)">封禁</el-button>
+            <el-button v-hasPermi="['im:user:query']" link type="primary" @click="handleDetail(scope.row)">详情</el-button>
+            <el-button v-if="scope.row.isBanned" v-hasPermi="['im:user:ban']" link type="danger" @click="unbanHandle(scope.row)">解封</el-button>
+            <el-button v-else v-hasPermi="['im:user:ban']" link type="danger" @click="banHandle(scope.row)">封禁</el-button>
           </template>
         </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize" @pagination="getList" />
+      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改用户对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="800px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="800px" append-to-body>
       <el-form ref="userFormRef" :model="form" :rules="rules" label-width="100px" disabled>
         <el-form-item label="用户头像" prop="headImage">
-          <image-preview v-if="form.headImageThumb" :src="form.headImageThumb" :full-src="form.headImage"
-            :width="100" :height="100" />
+          <image-preview v-if="form.headImageThumb" :src="form.headImageThumb" :full-src="form.headImage" :width="100" :height="100" />
         </el-form-item>
         <el-form-item label="用户名" prop="userName">
           <el-input v-model="form.userName" />
@@ -80,24 +73,22 @@
           <dict-tag :options="sys_user_sex" :value="form.sex" />
         </el-form-item>
         <el-form-item label="用户昵称" prop="nickName">
-          <el-input v-model="form.nickName"  />
+          <el-input v-model="form.nickName" />
         </el-form-item>
         <el-form-item label="个性签名" prop="signature">
           <el-input v-model="form.signature" />
         </el-form-item>
         <el-form-item label="最后登录时间" prop="lastLoginTime">
-          <el-date-picker clearable v-model="form.lastLoginTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss">
-          </el-date-picker>
+          <el-date-picker v-model="form.lastLoginTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss"> </el-date-picker>
         </el-form-item>
         <el-form-item label="注册时间" prop="createdTime">
-          <el-date-picker clearable v-model="form.createdTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss">
-          </el-date-picker>
+          <el-date-picker v-model="form.createdTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss"> </el-date-picker>
         </el-form-item>
         <el-form-item label="是否被封禁" prop="isBanned">
           <dict-tag :options="im_bool" :value="form.isBanned" />
         </el-form-item>
         <el-form-item v-if="form.isBanned" label="被封禁原因" prop="reason">
-          <el-input v-model="form.reason"/>
+          <el-input v-model="form.reason" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -144,7 +135,7 @@ const initFormData: UserForm = {
   type: undefined,
   isBanned: undefined,
   reason: undefined
-}
+};
 const data = reactive<PageData<UserForm, UserQuery>>({
   form: { ...initFormData },
   queryParams: {
@@ -152,8 +143,7 @@ const data = reactive<PageData<UserForm, UserQuery>>({
     pageSize: 10,
     userName: undefined,
     nickName: undefined,
-    params: {
-    }
+    params: {}
   },
   rules: {}
 });
@@ -169,51 +159,51 @@ const getList = async () => {
   userList.value = res.rows;
   total.value = res.total;
   loading.value = false;
-  console.log("getList")
-}
+  console.log('getList');
+};
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.value.pageNum = 1;
   getList();
-  console.log("handleQuery")
-}
+  console.log('handleQuery');
+};
 
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
   handleQuery();
-  console.log("handleQuery")
-}
+  console.log('handleQuery');
+};
 
 /** 多选框选中数据 */
 const handleSelectionChange = (selection: UserVO[]) => {
-  ids.value = selection.map(item => item.id);
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-  console.log("handleSelectionChange")
-}
+  console.log('handleSelectionChange');
+};
 
 /** 表单重置 */
 const reset = () => {
   form.value = { ...initFormData };
   userFormRef.value?.resetFields();
-  console.log("reset")
-}
+  console.log('reset');
+};
 
 /** 修改按钮操作 */
 const handleDetail = async (row?: UserVO) => {
   reset();
-  const _id = row?.id || ids.value[0]
+  const _id = row?.id || ids.value[0];
   const res = await getUser(_id);
   Object.assign(form.value, res.data);
   dialog.visible = true;
-  dialog.title = "用户信息";
-}
+  dialog.title = '用户信息';
+};
 
 /** 提交按钮 */
 const submitForm = () => {
   dialog.visible = false;
-}
+};
 
 const banHandle = (user: any) => {
   ElMessageBox.prompt('封禁原因:', '确定对该用户进行封禁？', {
@@ -222,35 +212,37 @@ const banHandle = (user: any) => {
     confirmButtonText: '确定',
     cancelButtonText: '取消'
   }).then(({ value }) => {
-    const data = { id: user.id, reason: value }
+    const data = { id: user.id, reason: value };
     ban(data).then(() => {
-      user.isBanned = true
+      user.isBanned = true;
       ElMessage.success(`用户'${user.userName}'已被封禁`);
-    })
-  })
-}
+    });
+  });
+};
 
 const unbanHandle = (user: any) => {
   ElMessageBox.confirm('确定解除该用户的封禁状态？？', '提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消'
   }).then(() => {
-    const data = { id: user.id }
+    const data = { id: user.id };
     unban(data).then(() => {
-      user.isBanned = false
+      user.isBanned = false;
       ElMessage.success(`用户'${user.userName}'解锁成功`);
-    })
-
-  })
-}
+    });
+  });
+};
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('im/user/export', {
-    ...queryParams.value
-  }, `user_${new Date().getTime()}.xlsx`)
-}
-
+  proxy?.download(
+    'im/user/export',
+    {
+      ...queryParams.value
+    },
+    `user_${new Date().getTime()}.xlsx`
+  );
+};
 
 onMounted(() => {
   getList();

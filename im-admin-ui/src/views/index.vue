@@ -5,7 +5,7 @@
       <el-col :span="6">
         <el-card class="statistics-card">
           <div class="statistics-item">
-            <div class="statistics-icon" style="background-color: #409EFF;">
+            <div class="statistics-icon" style="background-color: #409eff">
               <el-icon size="24">
                 <User />
               </el-icon>
@@ -20,7 +20,7 @@
       <el-col :span="6">
         <el-card class="statistics-card">
           <div class="statistics-item">
-            <div class="statistics-icon" style="background-color: #67C23A;">
+            <div class="statistics-icon" style="background-color: #67c23a">
               <el-icon size="24">
                 <ChatDotRound />
               </el-icon>
@@ -35,7 +35,7 @@
       <el-col :span="6">
         <el-card class="statistics-card">
           <div class="statistics-item">
-            <div class="statistics-icon" style="background-color: #E6A23C;">
+            <div class="statistics-icon" style="background-color: #e6a23c">
               <el-icon size="24">
                 <Timer />
               </el-icon>
@@ -50,7 +50,7 @@
       <el-col :span="6">
         <el-card class="statistics-card">
           <div class="statistics-item">
-            <div class="statistics-icon" style="background-color: #909399;">
+            <div class="statistics-icon" style="background-color: #909399">
               <el-icon size="24">
                 <Clock />
               </el-icon>
@@ -71,28 +71,26 @@
           <el-card>
             <template #header>
               <span>用户注册</span>
-              <el-select v-model="registrationSelectedDays" @change="loadRegistrationChartData"
-                style="width: 100px; float: right;" size="small">
+              <el-select v-model="registrationSelectedDays" style="width: 100px; float: right" size="small" @change="loadRegistrationChartData">
                 <el-option label="7天" :value="7"></el-option>
                 <el-option label="15天" :value="15"></el-option>
                 <el-option label="30天" :value="30"></el-option>
               </el-select>
             </template>
-            <div ref="registrationChartContainer" style="width: 100%; height: 300px;"></div>
+            <div ref="registrationChartContainer" style="width: 100%; height: 300px"></div>
           </el-card>
         </el-col>
         <el-col :span="12">
           <el-card>
             <template #header>
               <span>消息统计</span>
-              <el-select v-model="selectedDays" @change="loadChartData" style="width: 100px; float: right;"
-                size="small">
+              <el-select v-model="selectedDays" style="width: 100px; float: right" size="small" @change="loadChartData">
                 <el-option label="7天" :value="7"></el-option>
                 <el-option label="15天" :value="15"></el-option>
                 <el-option label="30天" :value="30"></el-option>
               </el-select>
             </template>
-            <div ref="chartContainer" style="width: 100%; height: 300px;"></div>
+            <div ref="chartContainer" style="width: 100%; height: 300px"></div>
           </el-card>
         </el-col>
       </el-row>
@@ -165,7 +163,6 @@ const loadActiveUserStats = async () => {
   }
 };
 
-
 // 加载图表数据
 const loadChartData = async () => {
   try {
@@ -217,11 +214,11 @@ const processChartData = (privateData: any[], groupData: any[]) => {
     dates.push(dateStr);
 
     // 查找对应日期的私聊数据
-    const privateDayData = privateData.find(item => item.date === dateStr);
+    const privateDayData = privateData.find((item) => item.date === dateStr);
     privateCounts.push(privateDayData ? parseInt(privateDayData.count) : 0);
 
     // 查找对应日期的群聊数据
-    const groupDayData = groupData.find(item => item.date === dateStr);
+    const groupDayData = groupData.find((item) => item.date === dateStr);
     groupCounts.push(groupDayData ? parseInt(groupDayData.count) : 0);
   }
 
@@ -243,9 +240,11 @@ const loadRegistrationChartData = async () => {
         xAxis: {
           data: chartData.dates
         },
-        series: [{
-          data: chartData.counts
-        }]
+        series: [
+          {
+            data: chartData.counts
+          }
+        ]
       });
     }
   } catch (error) {
@@ -267,7 +266,7 @@ const processRegistrationChartData = (data: any[]) => {
     dates.push(dateStr);
 
     // 查找对应日期的数据
-    const dayData = data.find(item => item.date === dateStr);
+    const dayData = data.find((item) => item.date === dateStr);
     counts.push(dayData ? parseInt(dayData.count) : 0);
   }
 
@@ -328,11 +327,16 @@ const initChart = async () => {
               y: 0,
               x2: 0,
               y2: 1,
-              colorStops: [{
-                offset: 0, color: 'rgba(64, 158, 255, 0.3)'
-              }, {
-                offset: 1, color: 'rgba(64, 158, 255, 0.1)'
-              }]
+              colorStops: [
+                {
+                  offset: 0,
+                  color: 'rgba(64, 158, 255, 0.3)'
+                },
+                {
+                  offset: 1,
+                  color: 'rgba(64, 158, 255, 0.1)'
+                }
+              ]
             }
           }
         },
@@ -351,11 +355,16 @@ const initChart = async () => {
               y: 0,
               x2: 0,
               y2: 1,
-              colorStops: [{
-                offset: 0, color: 'rgba(103, 194, 58, 0.3)'
-              }, {
-                offset: 1, color: 'rgba(103, 194, 58, 0.1)'
-              }]
+              colorStops: [
+                {
+                  offset: 0,
+                  color: 'rgba(103, 194, 58, 0.3)'
+                },
+                {
+                  offset: 1,
+                  color: 'rgba(103, 194, 58, 0.1)'
+                }
+              ]
             }
           }
         }
@@ -415,29 +424,36 @@ const initRegistrationChart = async () => {
         type: 'value',
         name: '注册用户数'
       },
-      series: [{
-        name: '注册用户',
-        type: 'line',
-        data: [],
-        smooth: true,
-        itemStyle: {
-          color: '#E6A23C'
-        },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [{
-              offset: 0, color: 'rgba(230, 162, 60, 0.3)'
-            }, {
-              offset: 1, color: 'rgba(230, 162, 60, 0.1)'
-            }]
+      series: [
+        {
+          name: '注册用户',
+          type: 'line',
+          data: [],
+          smooth: true,
+          itemStyle: {
+            color: '#E6A23C'
+          },
+          areaStyle: {
+            color: {
+              type: 'linear',
+              x: 0,
+              y: 0,
+              x2: 0,
+              y2: 1,
+              colorStops: [
+                {
+                  offset: 0,
+                  color: 'rgba(230, 162, 60, 0.3)'
+                },
+                {
+                  offset: 1,
+                  color: 'rgba(230, 162, 60, 0.1)'
+                }
+              ]
+            }
           }
         }
-      }],
+      ],
       grid: {
         left: '3%',
         right: '4%',

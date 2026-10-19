@@ -39,7 +39,6 @@ export const ban = (data: GroupBanDTO) => {
   });
 };
 
-
 /**
  * 解封用户
  * @param data
@@ -52,15 +51,12 @@ export const unban = (data: GroupUnbanDTO) => {
   });
 };
 
-
-
-export const findGroupByName = (name?: String): AxiosPromise<GroupVO[]> => {
+export const findGroupByName = (name?: string): AxiosPromise<GroupVO[]> => {
   return request({
-    url: '/im/group/findByName?name='+name,
+    url: '/im/group/findByName?name=' + name,
     method: 'get'
   });
 };
-
 
 /**
  * 获取总群组数量
@@ -71,4 +67,3 @@ export const getTotalGroupCount = (): AxiosPromise<number> => {
     method: 'get'
   });
 };
-

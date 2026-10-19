@@ -15,4 +15,3 @@ export const listGroupMember = (query?: GroupMemberQuery): AxiosPromise<GroupMem
     params: query
   });
 };
-

@@ -27,7 +27,6 @@ export const getUser = (id: string | number): AxiosPromise<UserVO> => {
   });
 };
 
-
 /**
  * 封禁用户
  * @param data
@@ -39,7 +38,6 @@ export const ban = (data: UserBanDTO) => {
     data: data
   });
 };
-
 
 /**
  * 解封用户
@@ -53,8 +51,7 @@ export const unban = (data: UserUnbanDTO) => {
   });
 };
 
-
-export const findUserByName = (name?: String): AxiosPromise<UserVO[]> => {
+export const findUserByName = (name?: string): AxiosPromise<UserVO[]> => {
   return request({
     url: '/im/user/findByName?name=' + name,
     method: 'get'

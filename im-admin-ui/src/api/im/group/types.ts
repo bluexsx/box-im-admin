@@ -56,7 +56,6 @@ export interface GroupVO {
    * 成员数量
    */
   memberCount: number;
-
 }
 
 export interface GroupForm extends BaseEntity {
@@ -75,10 +74,10 @@ export interface GroupForm extends BaseEntity {
    */
   ownerId?: string | number;
 
-    /**
+  /**
    * 群主
    */
-  ownerUserName: string,
+  ownerUserName: string;
   /**
    * 群头像
    */
@@ -113,11 +112,9 @@ export interface GroupForm extends BaseEntity {
    * 被封禁原因
    */
   reason?: string;
-
 }
 
 export interface GroupQuery extends PageQuery {
-
   /**
    * 群名字
    */
@@ -163,14 +160,13 @@ export interface GroupQuery extends PageQuery {
    */
   reason?: string;
 
-    /**
-     * 日期范围参数
-     */
-    params?: any;
+  /**
+   * 日期范围参数
+   */
+  params?: any;
 }
 
 export interface GroupBanDTO {
-
   /**
    * id
    */
@@ -182,12 +178,9 @@ export interface GroupBanDTO {
   reason?: string;
 }
 
-
 export interface GroupUnbanDTO {
-
   /**
    * id
    */
   id?: string | number;
 }
-

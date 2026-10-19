@@ -18,7 +18,6 @@ export interface SensitiveWordVO {
    * 创建者
    */
   creator: number;
-
 }
 
 export interface SensitiveWordForm extends BaseEntity {
@@ -41,11 +40,9 @@ export interface SensitiveWordForm extends BaseEntity {
    * 创建者
    */
   creator?: number;
-
 }
 
 export interface SensitiveWordQuery extends PageQuery {
-
   /**
    * 敏感词内容
    */
@@ -61,11 +58,8 @@ export interface SensitiveWordQuery extends PageQuery {
    */
   creator?: number;
 
-    /**
-     * 日期范围参数
-     */
-    params?: any;
+  /**
+   * 日期范围参数
+   */
+  params?: any;
 }
-
-
-
