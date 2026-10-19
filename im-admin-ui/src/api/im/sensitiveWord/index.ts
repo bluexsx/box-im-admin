@@ -62,7 +62,6 @@ export const delSensitiveWord = (id: string | number | Array<string | number>) =
   });
 };
 
-
 /**
  * 开启/关闭敏感词
  * @param id

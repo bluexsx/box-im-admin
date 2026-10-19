@@ -10,9 +10,9 @@ export interface GroupMessageVO {
   groupId: number;
 
   /**
- * 群名
- */
-  groupName: string,
+   * 群名
+   */
+  groupName: string;
 
   /**
    * 发送用户id
@@ -20,10 +20,9 @@ export interface GroupMessageVO {
   sendId: number;
 
   /**
- * 发送用户
- */
+   * 发送用户
+   */
   sendUserName: string;
-
 
   /**
    * 发送用户昵称
@@ -41,7 +40,7 @@ export interface GroupMessageVO {
   content: string;
 
   /**
-   * 
+   *
    */
   status: number;
 
@@ -64,7 +63,6 @@ export interface GroupMessageVO {
    * 是否回执消息
    */
   receipt: number;
-
 }
 
 export interface GroupMessageForm extends BaseEntity {
@@ -79,9 +77,9 @@ export interface GroupMessageForm extends BaseEntity {
   groupId?: string | number;
 
   /**
-* 群名
-*/
-  groupName: string,
+   * 群名
+   */
+  groupName: string;
 
   /**
    * 发送用户id
@@ -108,7 +106,7 @@ export interface GroupMessageForm extends BaseEntity {
   content?: string;
 
   /**
-   * 
+   *
    */
   status?: number;
 
@@ -131,11 +129,9 @@ export interface GroupMessageForm extends BaseEntity {
    * 是否回执消息
    */
   receipt?: number;
-
 }
 
 export interface GroupMessageQuery extends PageQuery {
-
   /**
    * 群id
    */
@@ -162,7 +158,7 @@ export interface GroupMessageQuery extends PageQuery {
   content?: string;
 
   /**
-   * 
+   *
    */
   status?: number;
 
@@ -191,6 +187,3 @@ export interface GroupMessageQuery extends PageQuery {
    */
   params?: any;
 }
-
-
-

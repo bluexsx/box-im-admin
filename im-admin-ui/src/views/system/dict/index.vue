@@ -112,10 +112,10 @@
 
 <script setup name="Dict" lang="ts">
 import useDictStore from '@/store/modules/dict';
-import useUserStore from "@/store/modules/user";
+import useUserStore from '@/store/modules/user';
 import { listType, getType, delType, addType, updateType, refreshCache } from '@/api/system/dict/type';
 import { DictTypeForm, DictTypeQuery, DictTypeVO } from '@/api/system/dict/type/types';
-import { syncTenantDict } from "@/api/system/tenant";
+import { syncTenantDict } from '@/api/system/tenant';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 

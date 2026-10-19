@@ -52,7 +52,6 @@ export interface GroupMemberVO {
    * 用户昵称
    */
   userNickName: string;
-
 }
 
 export interface GroupMemberForm extends BaseEntity {
@@ -105,11 +104,9 @@ export interface GroupMemberForm extends BaseEntity {
    * 用户昵称
    */
   userNickName?: string;
-
 }
 
 export interface GroupMemberQuery extends PageQuery {
-
   /**
    * 群id
    */
@@ -121,9 +118,9 @@ export interface GroupMemberQuery extends PageQuery {
   userId?: number;
 
   /**
- * 用户名
- */
-  userName: String,
+   * 用户名
+   */
+  userName: string;
 
   /**
    * 组内显示名称
@@ -168,6 +165,3 @@ export interface GroupMemberQuery extends PageQuery {
    */
   params?: any;
 }
-
-
-

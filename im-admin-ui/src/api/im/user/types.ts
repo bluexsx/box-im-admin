@@ -67,8 +67,6 @@ export interface UserVO {
    * 被封禁原因
    */
   reason: string;
-
-
 }
 
 export interface UserForm extends BaseEntity {
@@ -136,11 +134,9 @@ export interface UserForm extends BaseEntity {
    * 被封禁原因
    */
   reason?: string;
-
 }
 
 export interface UserQuery extends PageQuery {
-
   /**
    * 用户名
    */
@@ -155,13 +151,12 @@ export interface UserQuery extends PageQuery {
    */
   createdTime?: string;
   /**
-  * 日期范围参数
-  */
+   * 日期范围参数
+   */
   params?: any;
 }
 
 export interface UserBanDTO {
-
   /**
    * id
    */
@@ -173,13 +168,9 @@ export interface UserBanDTO {
   reason?: string;
 }
 
-
 export interface UserUnbanDTO {
-
   /**
    * id
    */
   id?: string | number;
 }
-
-

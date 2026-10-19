@@ -1,5 +1,5 @@
 <template>
-  <el-image :src="`${realSrc}`" fit="fill" :style="`width:${realWidth};height:${realHeight};`"  :preview-src-list="realSrcList" preview-teleported>
+  <el-image :src="`${realSrc}`" fit="fill" :style="`width:${realWidth};height:${realHeight};`" :preview-src-list="realSrcList" preview-teleported>
     <template #error>
       <div class="image-slot">
         <el-icon><picture-filled /></el-icon>
@@ -33,7 +33,7 @@ const realSrc = computed(() => {
 });
 
 const realSrcList = computed(() => {
-  let src = props.fullSrc || props.src
+  let src = props.fullSrc || props.src;
   if (!src) {
     return [];
   }
@@ -57,7 +57,7 @@ const realHeight = computed(() => (typeof props.height == 'string' ? props.heigh
 .el-image {
   border-radius: 5px;
   background-color: #ebeef5;
-  
+
   :deep(.el-image__inner) {
     transition: all 0.3s;
     cursor: pointer;
